@@ -1,0 +1,6 @@
+{
+  "name": "First of Many",
+  "description": "An intimate, luxury cinematic birthday tribute celebrating her beauty and our first birthday together.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url('./assets/fonts/fraunces-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Fraunces';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./assets/fonts/fraunces-italic-latin.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Nunito';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('./assets/fonts/nunito-latin.woff2') format('woff2');
+}
+
+@layer base {
+  :root {
+    --font-serif: 'Fraunces', Georgia, serif;
+    --font-sans: 'Nunito', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #080708;
+    color: #F5EFEA;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: var(--font-serif);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Subtle 35mm film grain texture without blocking pointer events */
+.film-grain {
+  background-image: radial-gradient(rgba(245, 239, 234, 0.06) 1px, transparent 0);
+  background-size: 3px 3px;
+}
+
+/* Slow gentle Ken Burns motion for curated photography */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-0.6%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 18s ease-in-out infinite;
+}
+
+/* Soft pulsing ambient golden glow on hover / active touch for photo frames and reels */
+@keyframes ambientGoldenPulse {
+  0%, 100% {
+    box-shadow:
+      0 0 20px 2px rgba(232, 194, 122, 0.24),
+      0 14px 36px -6px rgba(216, 164, 143, 0.28),
+      inset 0 0 22px rgba(242, 208, 138, 0.14);
+  }
+  50% {
+    box-shadow:
+      0 0 38px 7px rgba(242, 208, 138, 0.44),
+      0 20px 48px -4px rgba(232, 184, 122, 0.38),
+      inset 0 0 34px rgba(242, 208, 138, 0.24);
+  }
+}
+
+.ambient-golden-frame {
+  transition: box-shadow 0.4s ease, border-color 0.35s ease, transform 0.35s ease;
+}
+
+.ambient-golden-frame:hover,
+.ambient-golden-frame:focus-visible,
+.ambient-golden-frame-active {
+  animation: ambientGoldenPulse 2.6s ease-in-out infinite;
+}
